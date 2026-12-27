@@ -1,0 +1,9 @@
+{
+ "t1": 9.145,
+ "t2": 10.535,
+ "drop_zipf": 3.6,
+ "alt_zipf": 3.0,
+ "min_len": 3,
+ "max_len": 7,
+ "rare_order": "ETAOINSRHDLUCMFYWGPBVKXQJZ"
+}

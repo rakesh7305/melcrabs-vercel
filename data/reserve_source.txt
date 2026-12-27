@@ -1,0 +1,74 @@
+# MELCRABS reserve words: not in the daily rotation yet.
+# When tomorrow's theme is running out of never-used words, the server releases 12 of these into the bank each night.
+# Same format as bank_source.txt. Words already in the main bank are skipped automatically.
+
+# Music Monday
+INSTRUMENT: zither mandolin oboist marimba celesta ocarina dulcimer harmonica lyre recorder timpani tuba banjolin cowbell glockenspiel rebec shofar didgeridoo theremin sousaphone bongos djembe castanet kalimba
+MUSIC: arpeggio crescendo descant falsetto refrain riff motif encore medley bridge interlude coda tempo octet sextet madrigal minuet rondo scherzo lullaby shanty hymn carol dirge
+SINGER: sting dido enya adele seal usher bono cher lorde moby drake brandy ciara jewel bjork fergie kesha dua
+DANCE: ballet bolero cancan charleston conga disco flamenco foxtrot hustle jive lambada mambo merengue polka quickstep rumba salsa samba tango twist waltz zumba jig reel hornpipe mazurka gavotte
+ART: sketch canvas fresco gouache etching woodcut collage mosaic mural pastel portrait still sculpture chisel kiln glaze easel palette doodle stencil graffiti vellum
+MOVIE: rocky jaws alien bambi dumbo coco frozen avatar shrek psycho gravity memento jumanji twister titanic matrix seven ghost speed vertigo
+CIRCUS: clown juggler acrobat trapeze unicycle stilts ringmaster lion tamer tightrope cannon sawdust bigtop
+HOLIDAY: easter diwali hanukkah eid holi passover advent purim yule lent carnival kwanzaa vesak lohri onam pongal
+
+# Travel Tuesday
+COUNTRY: andorra belize bhutan brunei burundi comoros djibouti eswatini gabon grenada guyana kiribati kosovo lesotho malawi maldives mauritius monaco nauru palau rwanda samoa surinam tonga tuvalu uganda zambia
+CITY: aachen accra adelaide algiers almaty asmara baku bamako bergen bonn bremen cadiz calais canberra dakar dresden essen florence galway geneva gothenburg hamburg hanoi harbin hobart izmir kazan kigali kyoto lahore leipzig lusaka lyon malaga manila marseille mecca minsk mombasa nagoya nantes osaka oxford padua porto quito rabat riga salvador santiago sapporo sendai seville shiraz split tallinn tbilisi tirana tunis turin valencia vilnius yerevan zagreb
+ISLAND: aruba bali capri corfu crete fiji guam hvar ibiza iona java jersey kauai lanai lombok luzon madeira malta maui mykonos naxos oahu rhodes samos santorini sicily skye tahiti tobago zanzibar
+GEOGRAPHY: delta fjord gorge mesa butte canyon cavern crater dune geyser glacier gulch inlet isthmus knoll lagoon marsh moor oasis prairie ravine reef ridge savanna scree spit steppe strait summit swamp taiga tundra valley wadi
+LANGUAGE: swahili bengali tagalog gujarati marathi punjabi pashto dari farsi kurdish turkish uzbek kazakh tamil telugu kannada malay hmong khmer lao burmese nepali sinhala maori samoan tongan fijian
+CURRENCY: rupee peso franc krona krone dinar dirham riyal lira baht yuan won rand real naira cedi shilling kwacha zloty forint lev leu lari dram manat som taka kyat riel kip
+NAUTICAL: anchor bilge bow brig buoy cabin capstan dinghy galley hatch helm hull jib keel mast mooring oar port rudder schooner sextant sloop stern tiller yacht yardarm bosun
+BEACH: sandbar seashell sunhat surfer tidepool towel umbrella wetsuit bucket flipflop snorkel sunscreen boardwalk lifeguard pier
+CAMPING: tent lantern canteen compass bedroll campfire firepit flint hatchet kindling marshmallow sleeping tarp trail trowel cooler whittle bivouac
+VEHICLE: buggy cab canoe coupe dinghy ferry gondola hearse jeep kayak limo moped rickshaw sedan scooter skiff sled tandem tram trolley tuktuk wagon yacht zeppelin hovercraft
+
+# Wild Wednesday
+ANIMAL: aardvark alpaca anteater armadillo baboon badger bandicoot bobcat capybara chinchilla civet dhole dingo gerbil gibbon guanaco hedgehog ibex impala jackal kudu lemur macaque marmot mink mole mongoose ocelot okapi oryx otter platypus porcupine quokka raccoon reindeer serval skunk sloth tapir vicuna vole wallaby weasel wolverine wombat yak zebu
+BIRD: albatross auk avocet bobolink booby buzzard chickadee cockatoo condor coot crane cuckoo dipper egret eider emu finch flicker gannet godwit grebe grouse hoopoe ibis jackdaw kestrel kiwi lark linnet loon magpie merlin moorhen nightjar nuthatch oriole osprey ostrich owlet parakeet partridge peacock pheasant pipit plover puffin quail raven redstart rhea robin rook sandpiper shrike siskin snipe sparrow stork swallow swift teal tern thrush toucan turkey vireo whimbrel wren
+FISH: anchovy barracuda bass bream brill carp chub cod dace dory eel flounder goby gudgeon gurnard hake herring ide koi ling loach marlin minnow mullet perch pike plaice pollock roach rudd ruffe salmon shad skate smelt sole sprat tench tetra trout tuna turbot wahoo whiting zander
+INSECT: ant aphid beetle bumblebee chafer cicada cricket damselfly firefly flea gnat hornet katydid ladybug locust louse mantis mayfly midge mosquito moth scarab silkworm stonefly termite thrips weevil wasp
+OCEAN LIFE: anemone barnacle clam conch coral cowrie cuttlefish dolphin dugong krill limpet lobster manatee mussel nautilus octopus oyster periwinkle plankton prawn scallop seahorse shrimp sponge squid starfish urchin whelk
+DOG BREED: akita beagle borzoi boxer briard collie corgi dachshund dalmatian husky kelpie komondor laika lhasa mudi papillon pug puli saluki samoyed setter shiba spitz vizsla whippet
+PLANT: aloe bamboo begonia bracken cactus clover cosmos crocus daffodil dahlia daisy fern foxglove freesia gardenia geranium hosta iris ivy jasmine lavender lilac lily lotus lupin magnolia marigold moss nettle orchid pansy peony petunia poppy primrose rose sage snowdrop sorrel tulip verbena violet wisteria yarrow zinnia
+TREE: acacia alder almond apple ash aspen balsa banyan baobab beech birch cedar cherry chestnut cypress date ebony elder elm eucalyptus fig fir ginkgo hazel hemlock hickory holly juniper larch laurel linden maple mulberry myrtle oak olive palm pear pine plane poplar redwood rowan sequoia spruce sumac sycamore teak walnut willow yew
+FARM: barn bale silo stable paddock pasture orchard tractor plow harrow combine hayloft furrow scythe pitchfork trough corral meadow
+GARDEN: arbor bench birdbath compost fence fountain gazebo gnome hedge hoe hose lawn mulch patio pergola planter pond rake shed shovel sprinkler trellis trowel wheelbarrow
+WEATHER: blizzard breeze cyclone downpour drizzle drought fog frost gale gust hail haze heatwave humid lightning mist monsoon rainbow shower sleet smog squall storm sunny thunder tornado twister typhoon whirlwind
+
+# Think Thursday
+SCIENCE: acid atom base beaker burner catalyst cell enzyme ethanol fission fusion gene helix laser lens magnet molecule neutron nucleus orbit oxide pipette plasma polymer prism proton quark reagent solvent spectrum vector virus voltage
+ELEMENT: argon barium boron calcium carbon cerium cobalt copper erbium gold helium hydrogen indium iron lead lithium neon nickel nitrogen oxygen radium radon silver sodium sulfur tin xenon yttrium zinc
+MATH: abacus angle area axis chord cosine cube degree digit factor graph integer matrix mean median mode modulo prime radius ratio secant sine slope sum tangent vector zero
+GEOMETRY: apex arc circle cone cuboid cylinder ellipse helix hexagon kite oblong oval pentagon polygon prism pyramid rhombus sector sphere square torus trapezium triangle vertex
+SPACE: asteroid aurora comet cosmos crater eclipse equinox galaxy meteor moon nebula nova orbit planet pulsar quasar rocket satellite solstice star sunspot telescope zenith
+COMPUTER: binary bitmap blog bluetooth byte cache chip cloud code cookie cursor database desktop emoji email firewall folder gigabyte hacker icon inbox kernel keyboard laptop login malware modem monitor mouse online password pixel podcast printer router scanner server software spam spyware tablet upload virus webcam widget wifi
+ANATOMY: aorta artery bicep brain cartilage cornea elbow femur fibula heart iris jaw kidney knee larynx liver lung molar navel nerve palate pancreas pelvis pupil retina rib sinew skull spine spleen sternum tendon thigh thumb tibia tongue tonsil torso trachea ulna uvula vein wrist
+PERSON: aristotle beethoven confucius copernicus galileo hippocrates homer kepler leonardo lovelace marx mendel monet mozart newton pasteur picasso plato pythagoras rembrandt socrates turing vivaldi
+MYTHOLOGY: ares athena apollo atlas centaur cyclops eros gaia griffin hades hera hermes hydra icarus jason loki medusa minotaur nymph odin orion pegasus phoenix poseidon satyr siren sphinx thor titan triton zeus
+SCHOOL: alphabet atlas backpack binder blackboard calculator campus chalk classroom crayon desk diploma eraser essay exam folder glue grade highlighter homework lesson library locker lunchbox marker notebook pencil principal quiz recess ruler scissors semester stapler student teacher textbook tutor
+TIME: minute hour second decade century epoch era dawn dusk noon midnight sunrise sunset twilight weekday weekend yesterday tomorrow fortnight season
+MONTH: january february march april may june july august september october november december
+
+# Food Friday
+FOOD: bagel biscuit brioche burrito casserole chowder couscous crumpet curry dumpling empanada enchilada falafel fritter goulash granola gumbo hummus kebab lasagna meatball muffin noodle omelet paella pancake pasta pizza polenta pretzel quiche ramen ravioli risotto samosa sandwich sausage scone stew sushi taco tamale toast tortilla waffle
+FRUIT: apricot avocado banana blackberry blueberry cantaloupe cherry clementine coconut cranberry currant date dragonfruit durian elderberry fig gooseberry grape grapefruit guava jackfruit kiwi kumquat lemon lime lychee mandarin mango melon mulberry nectarine olive orange papaya passion peach pear persimmon pineapple plum pomegranate quince raisin raspberry rhubarb satsuma strawberry tangerine
+VEGETABLE: artichoke arugula asparagus beet broccoli cabbage carrot cauliflower celery chard chicory collard corn cucumber daikon eggplant endive fennel garlic ginger kale leek lettuce okra onion parsnip pea pepper potato pumpkin radish rutabaga shallot spinach squash swede tomato turnip watercress yam zucchini
+DESSERT: baklava blondie brownie cannoli cheesecake churro cobbler cupcake custard donut eclair flan fudge gelato macaron meringue mousse muffin parfait pavlova pie pudding sorbet souffle strudel sundae tart tiramisu toffee trifle truffle
+DRINK: absinthe ale bourbon brandy champagne chai cider cocoa coffee cola cordial daiquiri eggnog espresso gin juice kefir kombucha lager lassi latte lemonade margarita martini mead milkshake mocha mojito punch rum sake sangria scotch seltzer smoothie soda spritzer stout tea tequila tonic vodka whisky wine
+CHEESE: asiago brie burrata camembert cheddar colby edam emmental feta fontina gouda gruyere halloumi havarti jarlsberg manchego mascarpone mozzarella munster paneer parmesan pecorino provolone quark ricotta romano roquefort stilton taleggio
+SPICE: allspice anise basil bay cardamom cayenne chili chive cinnamon clove coriander cumin curry dill fennel fenugreek garlic ginger mace marjoram mint mustard nutmeg oregano paprika parsley pepper rosemary saffron sage sesame sumac tarragon thyme turmeric vanilla wasabi
+KITCHEN: apron blender bowl colander cutlery dishrag fork freezer fridge funnel grater griddle jar kettle knife ladle microwave mixer mortar mug napkin oven pan pestle pitcher plate pot rack saucepan sieve skillet spatula spoon stove strainer teapot timer toaster tongs tray whisk wok
+CANDY: brittle butterscotch candyfloss caramel chewgum fudge gumdrop jawbreaker jellybean licorice lollipop marshmallow marzipan mint nougat praline sherbet taffy toffee truffle
+
+# Game Day Saturday
+SPORT: archery athletics badminton baseball biathlon bobsleigh boxing canoeing climbing cricket croquet curling cycling darts diving equestrian fencing golf gymnastics handball hockey hurdles javelin judo karate kayaking lacrosse luge marathon netball pentathlon polo rowing rugby sailing shotput skating skiing snooker squash sumo surfing swimming taekwondo tennis triathlon volleyball weightlifting wrestling
+GAME: backgammon battleship bingo blackjack bridge canasta charades checkers chess cribbage dominoes euchre hangman jenga mahjong monopoly pictionary poker rummy scrabble snap solitaire sudoku twister uno whist yahtzee
+SPORTS TERM: ace birdie bogey bunt caddie checkmate dribble dunk eagle fairway foul goalie hattrick homerun inning knockout lob offside pitch puck referee relay rookie scrum serve slalom spike tackle touchdown umpire volley wicket
+TOY: abacus balloon bubbles doll drone frisbee hoop jigsaw kite lego marble puppet puzzle rattle robot rocker scooter skates slinky spinner teddy top trampoline whistle yoyo
+HOBBY: baking birding blogging calligraphy camping carving chess crochet cycling dancing drawing embroidery fishing gardening hiking journaling juggling knitting origami painting photography pottery quilting reading running sewing singing sketching sudoku surfing weaving woodwork yoga
+CLOTHING: anorak apron beanie beret bikini blazer blouse boots bowtie cardigan cloak corset dress dungarees gloves gown hoodie jacket jeans jumper kaftan kilt kimono leggings mittens overalls parka poncho pyjamas raincoat robe sandals sari scarf shawl shorts skirt slippers sneakers socks sombrero suit sweater tie tights toga trousers tunic turban tuxedo vest
+GEMSTONE: agate amber amethyst aquamarine beryl citrine diamond emerald garnet jade jasper jet lapis moonstone onyx opal pearl peridot quartz ruby sapphire spinel topaz tourmaline turquoise zircon
+COLOR: amber apricot aqua azure beige black blue bronze brown burgundy cerulean charcoal chartreuse coral cream crimson cyan emerald fuchsia gold gray green indigo ivory jade khaki lavender lemon lilac lime magenta maroon mauve mint navy ochre olive orange peach pink plum purple red rose ruby rust saffron salmon scarlet sepia silver tan teal turquoise umber violet white yellow
+TOOL: anvil auger awl axe bandsaw chisel clamp crowbar drill file gimlet hacksaw hammer jigsaw ladder level mallet nail pliers plumb rasp ratchet sander saw scraper screw shovel spanner spade stapler trowel vise wrench

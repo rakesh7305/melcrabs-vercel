@@ -1,1 +1,134 @@
+# MELCRABS clue bank source. Format: CATEGORY: word word word ...
+# Run `npm run build-bank` (scripts/build_bank.py) to filter and tier this into data/clues.csv.
+# Words over 6 letters, duplicates and words with a common alternate anagram are dropped automatically.
 
+ANIMAL: tiger zebra otter llama koala panda ferret jaguar beaver hyena bison moose walrus rabbit donkey monkey gecko iguana turtle camel sloth lizard lion bear wolf fox deer horse cow pig goat sheep mouse rat bat frog toad snake cobra python viper hippo rhino lemur tapir cougar ocelot lynx bobcat weasel mink skunk possum marmot gopher gerbil ermine alpaca yak ox bull mule pony coyote dingo jackal hare vole shrew mole seal whale orca kitten puppy calf lamb fawn elk impala eland kudu oryx ibex wombat numbat quokka baboon gibbon chimp okapi newt gator caiman bunny piglet foal colt stoat hamster cub kit
+BIRD: robin eagle raven falcon parrot pigeon toucan osprey condor heron stork finch magpie puffin canary emu oriole goose crow dove duck swan hawk kite wren lark jay rook gull tern ibis crane egret quail grouse kiwi rhea macaw cockatoo turkey hen rooster chick vulture petrel plover dodo bluejay sparrow martin swift thrush pelican kakapo budgie myna mallard teal loon owlet gannet avocet bunting siskin weaver hoopoe kestrel merlin shrike
+FISH: salmon trout tuna cod bass carp pike perch shark guppy minnow marlin halibut sole flounder herring sardine anchovy mackerel tilapia catfish eel ray skate goby koi betta piranha barracuda snapper grouper mullet bream dory hake pollock haddock turbot wahoo mahi bonito tarpon gar bowfin cichlid tetra molly platy oscar puffer lamprey
+INSECT: ant bee wasp hornet beetle moth fly gnat midge flea louse tick mite cricket locust mantis aphid weevil termite earwig cicada firefly hornet roach maggot larva pupa grub scarab katydid lacewing mayfly stinkbug
+DOG BREED: pug beagle poodle boxer husky collie corgi shihtzu basset borzoi saluki whippet akita chow pointer setter terrier mastiff spaniel vizsla puli kelpie samoyed shiba lurcher
+FOOD: muffin pizza sushi waffle burger noodle cheese butter gravy tofu salad omelet nachos kebab curry salami cookie hummus soup bread toast bacon steak chili pasta rice taco wrap bagel donut pretzel quiche risotto ramen pho udon falafel gyro tamale fajita paella gumbo chowder bisque stew sausage ham jerky crepe scone biscuit cracker granola cereal oatmeal yogurt pickle relish ketchup mayo pesto salsa guacamole dumpling wonton samosa naan pita tortilla nugget fries
+FRUIT: papaya banana cherry apple guava kiwi lychee quince fig tomato orange mango grape lemon lime melon peach pear plum berry date olive cherry apricot raisin prune cranberry currant durian pomelo kumquat persimmon jujube loquat medlar feijoa tangelo yuzu banana citron
+VEGETABLE: carrot potato onion garlic leek celery cabbage kale spinach lettuce radish turnip beet pepper squash pumpkin zucchini tomato pea bean corn okra yam taro endive fennel shallot chive cress rocket parsnip sprout bokchoy jicama daikon
+DESSERT: cake pie tart brownie fudge toffee mousse sorbet gelato sundae flan custard eclair cannoli tiramisu trifle cobbler crumble souffle baklava churro mochi pudding parfait meringue macaron strudel truffle cupcake
+DRINK: coffee tea latte mocha cocoa juice soda cola lemonade milk water smoothie shake cider beer wine sake rum gin vodka whisky brandy tequila mojito punch nectar kombucha chai matcha espresso spritz sangria slushy
+CHEESE: brie cheddar gouda feta edam swiss colby gruyere ricotta paneer halloumi asiago fontina havarti mozzarella stilton camembert parmesan romano
+SPICE: cumin basil thyme mint sage dill fennel ginger nutmeg clove paprika saffron vanilla mustard oregano parsley pepper chili cinnamon cayenne curry anise turmeric sumac caraway wasabi
+BRAND: subaru nike adidas rolex prada gucci pepsi ikea sony nissan canon disney google amazon honda mazda puma volvo nokia oreo chanel toyota kodak nivea hermes zara fanta apple lexus tesla dior fendi visa xerox lego yahoo nestle heinz boeing airbus intel cisco oracle adobe nvidia uber lyft zoom vans reebok fila asics lacoste levis skype tiktok netflix spotify twitch target costco walmart ebay etsy shell exxon bmw audi porsche jaguar ferrari kia hyundai fiat dodge jeep buick cadillac mattel hasbro hulu lenovo dell acer huawei xiaomi oppo philips bosch dyson braun gillette colgate dove lipton nescafe sprite kitkat snickers twix doritos cheetos tabasco
+COUNTRY: peru chile india japan kenya egypt canada mexico france brazil greece norway sweden cuba ghana turkey poland malta russia bhutan latvia china spain italy nepal iran iraq oman qatar yemen syria jordan israel sudan chad niger mali togo benin gabon congo angola zambia malawi uganda rwanda kuwait bahrain laos vietnam taiwan korea mongolia tonga samoa fiji nauru palau tuvalu belize panama haiti guyana brunei cyprus serbia kosovo latvia estonia albania austria belgium finland ireland iceland denmark germany hungary romania ukraine moldova georgia armenia tunisia algeria morocco libya eritrea somalia lesotho namibia gambia guinea liberia senegal zimbabwe
+CITY: london tokyo dubai madrid berlin vienna sydney boston dallas denver miami seoul cairo delhi mumbai dublin moscow havana milan paris rome oslo lima lagos athens prague warsaw lisbon munich zurich geneva naples venice turin seville bilbao porto oxford leeds bristol cardiff glasgow belfast quebec ottawa toronto calgary austin houston tampa orlando seattle phoenix memphis detroit chicago atlanta tucson reno fresno omaha boise tulsa dayton akron newark buffalo albany kyoto osaka nagoya kobe busan taipei manila hanoi jakarta bangkok dhaka lahore karachi kabul tehran riyadh doha muscat amman beirut nairobi accra dakar tunis rabat cusco quito bogota caracas santos recife rio perth darwin hobart auckland suva
+US STATE: ohio iowa utah maine texas idaho alaska kansas oregon nevada hawaii
+SPORT: tennis soccer rugby hockey boxing skiing rowing karate squash judo diving golf polo darts chess cycling running surfing sailing fencing archery bowling curling cricket netball hurling lacrosse luge biathlon kendo sumo wrestling softball baseball handball croquet snooker billiards bobsled triathlon karting motocross parkour rodeo
+GAME: chess poker bingo bridge rummy dice cards uno jenga domino tetris mahjong yahtzee sudoku trivia charades pinball ludo cluedo risk twister
+MATH: matrix vector radius prime sum ratio digit factor median cube axis minus divide angle cosine tangent sine graph slope domain range limit proof theorem algebra integer decimal percent equal plus times modulo surd mean mode
+GEOMETRY: obtuse circle sphere prism acute square cone cylinder pyramid rhombus polygon hexagon octagon ellipse oval arc chord sector vertex apex torus cuboid oblong
+SCIENCE: proton carbon oxygen helium plasma genome enzyme photon magnet fossil neon ion quark atom cell virus gene lens prism laser sonar radar gravity energy force mass inertia friction torque joule watt volt ohm newton kelvin pascal hertz acid base alkali isotope neutron electron osmosis mitosis vaccine protein lipid sugar starch nucleus vacuum
+ELEMENT: iron gold silver copper zinc tin lead nickel cobalt carbon oxygen helium neon argon xenon radon sodium lithium cesium barium radium uranium boron iodine sulfur chlorine silicon arsenic mercury bismuth tungsten
+ANATOMY: tibia femur spleen kidney liver colon skull pelvis tongue thumb ankle lung cornea artery tonsil heart brain spine elbow knee wrist hip rib jaw nose ear eye lip chin cheek scalp throat larynx aorta vein muscle tendon nerve retina iris pupil molar gums navel torso thigh calf shin heel palm finger thumb bladder pancreas uterus ovary sinus
+HOUSEHOLD ITEM: kettle pillow candle mirror ladder bucket hammer broom spoon fork towel carpet sofa vacuum lamp chair table couch shelf drawer closet blanket duvet mattress curtain blinds rug vase clock radio fridge oven stove toaster blender mixer kettle iron dryer washer faucet sink bathtub shower toilet sponge mop plunger hanger basket bin hamper doormat remote
+KITCHEN: whisk ladle spatula tongs grater peeler sieve colander skillet wok pot pan kettle teapot mug cup plate bowl saucer platter jar lid apron oven timer funnel knife cleaver blender
+TOOL: hammer wrench pliers drill saw chisel file rasp level clamp vise ruler tape mallet shovel spade rake hoe trowel axe hatchet crowbar awl sander router lathe anvil bolt nail screw rivet
+CLOTHING: shirt jeans skirt dress jacket coat scarf glove mitten sock shoe boot sandal hat cap beret beanie hoodie blazer tuxedo gown robe kimono sari vest tunic poncho cardigan sweater shorts pants tights apron bikini belt tie bowtie corset parka anorak overalls jumper leggings
+FABRIC: cotton silk wool linen denim velvet satin tweed suede leather nylon rayon fleece felt lace chiffon canvas jersey flannel muslin cashmere corduroy gingham
+SINGER: bieber adele prince drake lizzo bowie usher cher bjork eminem sting bono enya seal shakira rihanna madonna elvis dolly selena lorde sia halsey kesha pink jewel moby akon tyga nelly ciara brandy monica aaliyah drake future khalid hozier dido
+PERSON: newton darwin gandhi mozart edison curie plato kepler einstein tesla bach chopin handel liszt verdi wagner monet manet degas dali goya titian raphael homer dante milton keats byron poe twain orwell austen dickens tolstoy lincoln truman churchill caesar nero napoleon
+EMOTION: happy joy sorrow grief envy shame panic guilt bliss awe lonely anger fear pride hope love hate calm glee rage worry dread angst elated jealous bored excited nervous proud upset annoyed amused content gloomy
+GEOGRAPHY: mekong canyon island tundra lagoon fjord oasis andes sahara river valley bayou atoll desert delta plateau glacier volcano geyser marsh swamp bog prairie steppe mesa butte gorge ravine cliff summit peak ridge crater strait isthmus bay gulf cove inlet estuary reef dune alps urals amazon nile congo danube rhine volga yukon ganges indus tigris thames seine
+INSTRUMENT: guitar piano violin cello flute banjo drums tuba harp oboe bugle cornet organ sitar lute lyre viola bass trumpet sax bongo conga tabla gong cymbal kazoo fiddle ukulele piccolo bagpipe accordion clarinet bassoon triangle maraca
+MUSIC: rhythm melody tempo chord octave scale verse chorus lyric ballad opera aria jazz blues rock disco funk soul reggae techno hiphop rap metal punk indie folk gospel tango salsa waltz polka encore duet trio quartet sonata concerto symphony anthem
+COLOR: purple yellow orange indigo maroon violet beige cyan khaki amber teal red blue green black white pink brown gray silver gold navy olive coral salmon ivory cream peach mauve lilac lemon mint jade ruby scarlet crimson magenta turquoise azure cobalt sepia taupe tan rust plum ochre umber
+GEMSTONE: ruby opal pearl jade topaz garnet amber agate onyx quartz beryl jasper zircon diamond emerald sapphire amethyst peridot coral jet citrine spinel
+VEHICLE: truck train yacht taxi kayak rocket subway jeep wagon sled ferry glider tram bus van car bike scooter tractor tank canoe raft barge ship boat plane jet blimp moped trolley sedan coupe cab limo hearse rover buggy dinghy tugboat
+JOB: doctor pilot chef judge lawyer barber sailor miner tailor butler poet actor cook nurse baker farmer teacher dentist plumber writer artist singer dancer driver porter waiter banker broker clerk cashier coach umpire jockey sheriff marshal mayor senator deputy priest rabbi monk nanny maid vet medic welder roofer mason glazier jeweler potter weaver
+WEATHER: storm breeze frost hail foggy sunny rainy squall cloud rain snow sleet mist fog wind gust gale drizzle thunder tornado typhoon monsoon blizzard flurry humid muggy chilly balmy icy windy stormy cloudy misty rainbow drought flood heatwave
+SPACE: planet comet venus saturn pluto nebula galaxy quasar orbit lunar cosmos mars earth jupiter uranus neptune mercury moon sun star meteor asteroid pulsar nova comet rocket probe rover lander apollo gemini orion sirius vega altair rigel lyra draco titan europa phobos eclipse zenith crater
+PLANT: fern moss ivy vine cactus bamboo reed grass weed clover thistle nettle aloe agave orchid tulip rose lily daisy iris poppy lotus violet pansy peony aster dahlia lilac jasmine lavender heather holly basil mint sage tulip bonsai algae fungus lichen hemp flax kelp
+TREE: oak elm ash pine fir yew cedar maple birch beech willow poplar spruce larch alder aspen cherry olive palm baobab banyan cypress redwood sequoia acacia hickory walnut chestnut juniper laurel magnolia mango teak ebony mahogany sycamore
+FURNITURE: chair table sofa couch bench stool bed desk dresser shelf cabinet armoire futon ottoman recliner crib cot hammock bunk hutch credenza vanity bureau
+BUILDING: house hotel motel castle palace temple church mosque chapel abbey tower cabin cottage villa manor hut igloo tent barn silo mill school museum library office bank garage hangar studio arena stadium theatre cinema bakery market mall prison fort bunker lodge
+COMPUTER: mouse cursor laptop tablet server router modem pixel byte bit cache cookie widget emoji email login logout upload update reboot memory kernel binary python java ruby swift kotlin docker github linux unix macos chrome safari firefox google wifi cable printer scanner webcam monitor screen tweet
+MYTHOLOGY: zeus hera athena apollo ares hermes hades poseidon odin thor loki freya frigg isis osiris horus anubis ra kali shiva vishnu medusa hydra cyclops titan atlas pegasus siren nymph satyr griffin phoenix dragon kraken minotaur centaur gorgon fury muse oracle
+LANGUAGE: english french german spanish italian latin greek hebrew arabic hindi urdu bengali tamil telugu punjabi swahili zulu xhosa yoruba igbo hausa somali amharic malay thai korean polish czech dutch danish finnish basque welsh gaelic irish maori navajo cherokee
+DANCE: tango salsa waltz polka ballet tap jive mambo rumba samba disco swing twist hula bolero fandango flamenco foxtrot limbo conga zumba hiphop breaking shuffle
+SHAPE: circle square oval star heart arrow cross diamond spiral crescent triangle hexagon pentagon octagon cube cone sphere pyramid ring loop wave zigzag
+MOVIE: jaws alien rocky cars up frozen titanic avatar shrek bambi dumbo aladdin mulan coco brave moana tangled psycho vertigo rambo memento inception gravity amelie seven heat scream halloween gremlins ghost hook big elf annie grease cats dune tron tenet joker
+CANDY: gummy lolly toffee fudge nougat caramel praline mint licorice jelly taffy truffle bonbon brittle marzipan sherbet popcorn
+TOY: doll kite yoyo top ball blocks robot teddy puzzle slinky rattle frisbee scooter skates marble jacks drone puppet lego
+OCEAN LIFE: coral crab lobster shrimp prawn oyster clam mussel scallop squid octopus jelly starfish urchin sponge anemone krill plankton seal walrus otter dolphin whale orca narwhal manatee dugong seahorse
+BODY OF WATER: ocean sea lake pond pool river stream creek brook canal lagoon bay gulf strait fjord sound harbor marsh spring well puddle
+HOLIDAY: easter diwali hanukkah eid holi passover advent purim yule lent carnival halloween kwanzaa
+
+FIRST NAME: emma olivia sophia ava mia amelia harper evelyn abigail emily ella grace chloe lily zoe nora hannah lucy anna sarah laura julia maria rachel rebecca megan jessica ashley amanda nicole kelly holly molly polly jenny wendy cindy sandy tracy stacy daisy rose ruby violet hazel ivy iris jade leah naomi esther ruth miriam kate katie emily lauren alexis paige brooke chelsea sydney kayla taylor jordan morgan riley avery quinn liam noah oliver elijah james william lucas henry jack levi mateo daniel michael logan owen samuel jacob ethan aiden joseph david wyatt john luke julian isaac gabriel anthony dylan leo jaxon thomas charles caleb josiah isaiah andrew joshua nathan adrian ryan miles eli aaron hunter connor jeremy colton austin robert kevin brian jason justin tyler eric adam peter paul simon victor oscar felix hugo arthur albert walter george frank harold edward ralph louis carl
+CURRENCY: dollar euro pound yen rupee peso franc lira krona rand dinar real ruble won baht yuan shekel rupiah ringgit dirham riyal zloty forint koruna
+ISLAND: bali crete malta java maui oahu sicily ibiza capri corfu rhodes tahiti sumatra borneo luzon cebu kauai lanai jersey skye arran mull tonga samoa aruba bonaire barbados jamaica cuba bermuda madeira tenerife
+NUT OR GRAIN: almond cashew pecan walnut peanut hazel acorn sesame quinoa lentil barley oats wheat millet rye corn rice spelt bulgur farro sorghum chickpea pistachio
+PASTA OR BREAD: penne ziti orzo fusilli linguine ravioli gnocchi naan pita roti rye challah scone bun roll loaf matzo bagel brioche crumpet tortilla chapati paratha bannock focaccia
+SCHOOL: pencil eraser ruler crayon marker binder folder locker recess exam quiz grade tutor class lesson chalk desk backpack notebook teacher pupil campus dorm degree diploma lecture essay thesis
+CAMPING: tent lantern compass canteen hike trail cooler torch kindling cabin canoe paddle firepit marshmallow ranger forest woods trek
+BEACH: sand wave shell surf tide shore pier dune sunhat seagull towel umbrella cooler bucket spade lifeguard bikini kite shells sunburn
+GARDEN: hose rake shovel seed bulb soil mulch fence gnome planter trellis hedge lawn mower sprout bloom petal stem root compost pruner
+BATHROOM: soap razor comb brush loofah tub faucet towel shampoo lotion floss toilet plunger tissue mirror bidet tiles
+CAR PART: engine wheel tire brake clutch gear piston bumper hood trunk axle wiper pedal horn exhaust gasket fender spoiler grille battery airbag
+NAUTICAL: anchor rudder mast sail deck hull keel stern port helm galley cabin bow knot buoy dock harbor oar bilge mooring compass
+TIME: second minute hour day week month year decade dawn dusk noon sunset era epoch season winter spring summer autumn morning evening tonight today
+MONTH: january march april june july august october
+FAMILY: mother father sister brother aunt uncle niece nephew cousin nana papa son twin spouse wife bride groom grandpa granny mom dad sibling
+HOBBY: knit sew paint draw bake cook yoga quilt crafts juggle hiking origami pottery reading gaming fishing camping birding sketch jigsaw collage karaoke
+COFFEE: latte mocha decaf brew roast bean grind crema cortado barista frappe affogato drip pour arabica robusta
+SANDWICH: blt club reuben panini wrap sub hoagie melt slider cuban gyro toastie
+MEXICAN FOOD: tamale churro mole elote pozole tostada nachos taco salsa queso chorizo carnitas fajita enchilada burrito guac
+ROYALTY: king queen prince duke baron earl count lord lady crown throne tiara sultan emir czar tsar regent heir monarch empire reign
+FAIRY TALE: witch wizard troll ogre giant dwarf elf fairy genie goblin pixie wand spell potion castle prince curse sprite gnome mermaid beast
+HALLOWEEN: ghost zombie mummy goblin spider skull broom costume pumpkin vampire candy coffin grave haunted spooky witch banshee werewolf
+CHRISTMAS: santa sleigh tinsel wreath carol angel stocking gift reindeer holly mistletoe nutmeg cookies chimney elf ornament bauble manger
+WEDDING: veil ring vows altar bouquet tuxedo gown toast dance bride groom usher garter cake honeymoon
+AIRPORT: gate runway ticket baggage luggage visa lounge jet pilot tarmac boarding customs terminal hangar
+HOSPITAL: ward xray scan pill drip doctor nurse clinic stretcher splint bandage plaster cast sling surgeon
+SPORTS TERM: goal score pitch ball net puck glove helmet umpire team coach league dunk serve volley tackle penalty corner offside foul inning homer strike spike slam rally deuce bogey birdie eagle putt
+CHESS: pawn rook bishop knight king queen check mate gambit castle board endgame opening tempo
+ART: canvas easel brush palette mural sketch fresco mosaic statue bust collage pastel charcoal etching gallery museum studio crayon acrylic gouache
+BIRTHDAY: cake candle party gift balloon card wish confetti streamer cupcake present piñata frosting
+CIRCUS: clown juggler acrobat trapeze tent ringmaster lion tamer stilts unicycle popcorn
+WINTER: sled ski skate scarf mitten igloo icicle cocoa snowman blizzard fleece parka slush
+FARM: barn hay silo stable tractor plow cattle sheep goat hen rooster pig horse pasture orchard harvest crop farmer field
+DINOSAUR: raptor rex trex dino fossil jurassic
+MUSEUM: exhibit gallery artifact relic mummy fossil statue curator
+
+# --- extra words for existing categories ---
+CITY: fargo salem provo macon mobile peoria toledo eugene tacoma aurora irvine durham aspen vail sedona napa malibu camden dover bangor helena juneau topeka pierre frisco plano laredo waco odessa mesa tempe yuma ogden kyiv minsk riga sofia zagreb split malaga lyon nice nantes lille cannes monaco verona siena pisa genoa bergen malmo aarhus ghent bruges hague delft krakow gdansk poznan brno graz basel bern sendai nara daegu xian wuhan macau pune jaipur goa agra kochi kandy male cairns abuja kano harare luanda maputo durban soweto sucre cali cancun oaxaca merida puebla toluca leon
+ANIMAL: bonobo hyrax serval fennec genet civet sable marten langur coati agouti paca vicuna zebu gaur bongo nyala dikdik saiga takin argali urial tahr goral serow pika tenrec mammoth
+FOOD: haggis ramen laksa satay adobo lumpia kimchi miso natto congee dimsum baozi korma dal dosa idli chaat pakora bhaji vada kofta kibbeh tagine injera fufu jollof ugali poke spam grits ribs wings hotdog lox knish latke blintz
+SPORT: discus sprint aikido shinty bandy futsal padel sambo savate wushu slalom mogul javelin hurdles
+JOB: author editor critic chemist dancer diver guard guide intern mentor pastor ranger scout smith typist valet vendor warden grocer dealer cadet major ensign florist courier captain admiral curator
+BRAND: gap prada boss guess coach hanes crocs ugg rayban oakley timex casio seiko swatch omega cartier tiffany pandora sephora loreal maybelline avon olay dove nivea vaseline lysol clorox tide downy bounty charmin kleenex purell crest oral listerine advil tylenol pepto zyrtec benadryl
+NUMBER: one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty sixty eighty ninety dozen zero hundred million billion trillion
+GREEK LETTER: alpha beta gamma delta theta lambda kappa sigma omega zeta eta iota rho tau phi chi psi omicron
+ZODIAC: aries taurus gemini cancer leo virgo libra pisces scorpio
+CONSTELLATION: orion lyra draco aquila cygnus hydra lupus crux corvus perseus pegasus phoenix lynx
+PIZZA TOPPING: olive onion bacon ham salami pepper basil feta garlic tomato corn tuna chorizo jalapeno anchovy mushroom pineapple
+FRUIT: mamey acai goji sloe rowan nance pawpaw soursop longan rambutan salak cherimoya ugli satsuma clementine
+VEGETABLE: celeriac kohlrabi artichoke rutabaga sorrel chard rapini edamame tomatillo scallion
+DESSERT: bundt donut doughnut halva kulfi panna gateau pavlova crumble cheesecake biscotti
+COLOR: cerise khaki fuchsia aqua lime blush ebony saffron sienna
+
+# --- challenging words (added with the 7-letter update) ---
+ANIMAL: axolotl narwhal manatee gazelle chamois warthog opossum lemming tarsier echidna caracal pangolin wildcat polecat muskrat gemsbok bushbuck kinkajou dormouse jerboa margay oncelot fossa binturong
+BIRD: bittern curlew lapwing dunnock skylark bulbul quetzal motmot jacana tanager warbler grackle starling waxwing redpoll goshawk harrier bustard cormorant kittiwake fulmar shearwater gadwall wigeon
+FISH: grouper sunfish garfish dogfish sturgeon swordfish barbel char grayling pompano sculpin lingcod halibut tarpon remora wrasse
+INSECT: cicada katydid mayfly sawfly hoverfly caddis earwig silverfish locust weta lacewing
+SCIENCE: quantum entropy polymer nucleus isotope osmosis mitosis catalyst neutrino meiosis allele genome plasma photon boson lepton hadron gluon
+MATH: integer decimal theorem algebra tangent fractal scalar tensor vertex axiom lemma ellipse calculus abacus quotient divisor exponent
+GEOMETRY: caldera polygon rhombus trapezoid octagon decagon nonagon heptagon frustum annulus
+GEOGRAPHY: plateau glacier volcano isthmus estuary caldera moraine savanna monsoon tundra lagoon archipel peninsula bayou cirque esker drumlin atoll
+ANATOMY: trachea sternum scapula patella cochlea thyroid adrenal alveoli larynx pharynx femur fibula humerus radius ulna tarsal sacrum coccyx eardrum septum cornea
+FOOD: lasagna burrito ravioli gnocchi polenta goulash borscht ceviche tempura kimchi strudel risotto biryani pierogi poutine paella tamale empanada brisket
+MUSIC: harmony cadence allegro timbre cantata fugue sonata requiem nocturne prelude anthem refrain tremolo vibrato legato
+MYTHOLOGY: chimera kraken banshee odyssey trojan perseus artemis demeter pandora valkyrie cerberus hercules achilles icarus narcissus
+ELEMENT: bismuth cadmium gallium iridium osmium rhodium thorium krypton cobalt arsenic mercury lithium uranium bromine iodine selenium cesium
+COMPUTER: browser compile debug syntax pointer malware encrypt chipset backend frontend cursor kernel cookie proxy router
+JOB: surgeon curator plumber chemist dentist janitor cashier sheriff butcher auditor analyst courier florist barista coroner actuary steward notary
+COUNTRY: bolivia ecuador uruguay nigeria jamaica somalia myanmar vanuatu lebanon armenia croatia bahamas belarus ukraine moldova algeria tunisia morocco eritrea liberia senegal hungary romania albania austria belgium finland ireland iceland denmark germany estonia vietnam
+CITY: orlando chicago atlanta houston toronto phoenix memphis detroit jakarta bangkok nairobi beijing karachi caracas glasgow belfast cardiff seville palermo bologna granada cordoba antwerp utrecht lucerne
+DOG BREED: maltese bulldog basenji pointer whippet samoyed lurcher mastiff spaniel terrier
+GEMSTONE: alexandrite peridot citrine spinel tanzanite garnet jasper zircon obsidian
+SPACE: eclipse jupiter neptune mercury asteroid pulsar quasar nebula galaxy comet perigee apogee aurora equinox solstice
