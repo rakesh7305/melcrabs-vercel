@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MELCRABS Admin</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body{padding-bottom:30px} #app{max-width:1100px}
+  table{font-size:13px} th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:6px 4px;border-bottom:1px solid #ffffff22}
+  td.n,th.n{text-align:right} .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top"><span class="logo"><i class="logo-crab">🦀</i>MEL<span>CRABS</span>&nbsp;admin</span><span class="sub" id="who"></span></header>
+  <div id="login" class="card"><h2>Admin token</h2><p>It’s printed in the server log on start (or set ADMIN_TOKEN).</p>
+    <div class="row2"><input id="tok" type="password"><button class="btn" id="go" style="flex:0 0 auto">Open</button></div></div>
+  <div id="main" hidden>
+    <div class="card"><h2>Overview</h2><div class="kpis" id="kpis"></div></div>
+    <div class="card"><h2>Daily health (last 14 days)</h2>
+      <p>D1/D7 = share of that day’s new players who came back 1 or 7 days later. Finish rate = daily finishes ÷ daily starts. Share rate = players who shared ÷ finishes.</p>
+      <div class="scroll" id="days"></div></div>
+    <div class="card"><h2>Word bank</h2>
+      <div class="kpis" id="bankKpis"></div>
+      <p id="bankTomorrow" style="margin-top:12px"></p>
+      <p style="font-size:12px">Each night at <span id="topAt"></span> (puzzle time) the server checks tomorrow’s theme. If it can’t fill the 12-word puzzle with words that have never been used, it moves <span id="topN"></span> words from the reserve into the bank.</p>
+      <div class="row2"><button class="btn" id="topupNow">Release 12 reserve words now</button></div>
+      <h3>Download</h3>
+      <div class="row2" style="flex-wrap:wrap"><button class="btn small" data-dl="all">All words</button><button class="btn small" data-dl="active">In the bank</button><button class="btn small" data-dl="reserve">Reserve</button><button class="btn small" data-dl="retired">Retired</button><button class="btn small ghost" id="tmpl">Blank template</button></div>
+      <h3>Upload new words (CSV)</h3>
+      <p style="font-size:12px">Columns: <b>category, word, difficulty</b> (difficulty is optional: 1/2/3 or easy/medium/hard; we estimate it if blank). Words must be 3–7 letters. Duplicates, words already in the bank, and words that also unscramble into another common word are skipped and listed.</p>
+      <input type="file" id="csvFile" accept=".csv,text/csv,text/plain">
+      <label>Add the good words to</label>
+      <select id="csvMode"><option value="reserve">The reserve (released 12 a night when needed)</option><option value="active">The bank now (can appear from tomorrow)</option></select>
+      <div class="row2" style="margin-top:10px"><button class="btn" id="csvCheck">Check file</button><button class="btn primary" id="csvAdd" disabled style="font-size:15px;padding:13px">Add words</button></div>
+      <div id="csvReport"></div>
+      <h3>Recent bank activity</h3><div id="bankLog"></div>
+    </div>
+    <div class="card"><h2>Suggested words</h2><div id="sugs"></div></div>
+    <div class="card"><h2>Word difficulty</h2>
+      <div class="tabs"><button data-s="hard" class="on">Hardest</button><button data-s="easy">Easiest</button><button data-s="slow">Slowest</button></div>
+      <div class="scroll" id="words"></div>
+      <div class="row2" style="margin-top:10px"><button class="btn" id="retier">Re-tier difficulty from solve rates</button><button class="btn" id="reload">Reload clues.csv</button></div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+let TOKEN = sessionStorage.getItem('mcAdmin') || '';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+async function api(p, body){ const r = await fetch(p,{ method: body ? 'POST':'GET', headers:{ 'x-admin-token': TOKEN, 'Content-Type':'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error || r.status); return d; }
+const pct = v => v == null ? '–' : v + '%';
+async function load(){
+  try {
+    const m = await api('/api/admin/metrics');
+    sessionStorage.setItem('mcAdmin', TOKEN); $('#login').hidden = true; $('#main').hidden = false;
+    const t = m.totals;
+    $('#kpis').innerHTML = [['Players',t.players],['Active words',t.words],['Pending suggestions',t.pendingSuggestions],['Reminders on',t.remindersOn],['Leagues',t.leagues],['7+ day streaks',t.activeStreaks7]]
+      .map(([k,v])=>`<div class="stat"><b>${v}</b><small>${k}</small></div>`).join('');
+    $('#days').innerHTML = `<table><tr><th>Date</th><th class="n">DAU</th><th class="n">New</th><th class="n">Starts</th><th class="n">Finishes</th><th class="n">Finish rate</th><th class="n">Share rate</th><th class="n">D1</th><th class="n">D7</th><th class="n">Avg pts</th><th class="n">Avg solved</th></tr>
+      ${m.days.slice().reverse().map(d=>`<tr><td>${d.date}</td><td class="n">${d.dau}</td><td class="n">${d.newPlayers}</td><td class="n">${d.dailyStarts}</td><td class="n">${d.dailyFinishes}</td><td class="n">${pct(d.finishRate)}</td><td class="n">${pct(d.shareRate)}</td><td class="n">${pct(d.d1)}</td><td class="n">${pct(d.d7)}</td><td class="n">${d.avgPoints ?? '–'}</td><td class="n">${d.avgSolved ?? '–'}</td></tr>`).join('')}</table>`;
+    loadBank(); loadSugs(); loadWords('hard');
+  } catch(e){ toast(e.message); $('#login').hidden = false; }
+}
+async function loadBank(){
+  const b = await api('/api/admin/bank');
+  $('#bankKpis').innerHTML = [['In the bank', b.active], ['Never used yet', b.fresh], ['Reserve', b.reserve], ['Nights of reserve', b.reserveNights], ['Uploaded', b.bySource.upload], ['Retired', b.retired]]
+    .map(([k, v]) => `<div class="stat"><b>${v}</b><small>${k}</small></div>`).join('');
+  const t = b.tomorrow, ok = t.byTier.every((n, i) => n >= t.need[i]);
+  $('#bankTomorrow').innerHTML = `Tomorrow (${t.date}, <b>${esc(t.theme)}</b>): ${t.freshWords} never-used words (easy ${t.byTier[0]}, medium ${t.byTier[1]}, hard ${t.byTier[2]}). ${ok ? '<span class="good">Enough, no top-up needed.</span>' : '<span class="bad">Running low, tonight’s check will release reserve words.</span>'}${b.reserve ? '' : ' <span class="bad">The reserve is empty. Upload more words.</span>'}`;
+  $('#topAt').textContent = String(b.topupAt.hour).padStart(2, '0') + ':' + String(b.topupAt.minute).padStart(2, '0');
+  $('#topN').textContent = b.topupWords;
+  $('#bankLog').innerHTML = b.recent.length ? `<table>${b.recent.map(e => `<tr><td class="muted" style="white-space:nowrap">${new Date(e.ts).toLocaleString()}</td><td>${
+    e.released ? `Top-up for ${esc(e.date)} (${esc(e.theme)}): released ${e.released.length}: <span class="muted">${e.released.map(w => w.word).join(', ')}</span>`
+    : e.mode ? `Upload to ${e.mode === 'active' ? 'the bank' : 'the reserve'}: ${e.added} added, ${e.skipped} skipped`
+    : `<span class="bad">Reserve empty</span> when checking ${esc(e.date)}`}</td></tr>`).join('')}</table>` : '<p>Nothing yet.</p>';
+}
+async function download(path, name){
+  const r = await fetch(path, { headers: { 'x-admin-token': TOKEN } });
+  if (!r.ok) { toast('Download failed'); return; }
+  const blob = await r.blob(); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+let csvText = '';
+async function upload(dryRun){
+  if (!csvText) { toast('Choose a CSV file first'); return; }
+  const r = await fetch(`/api/admin/words/upload?mode=${$('#csvMode').value}&dryRun=${dryRun ? 1 : 0}`, { method: 'POST', headers: { 'x-admin-token': TOKEN, 'Content-Type': 'text/csv' }, body: csvText });
+  const d = await r.json().catch(() => ({ error: 'Upload failed' }));
+  if (!r.ok || d.error) { $('#csvReport').innerHTML = `<p class="bad">${esc(d.error || 'Upload failed')}</p>`; return; }
+  const bad = d.rows.filter(x => !x.ok), good = d.rows.filter(x => x.ok);
+  $('#csvReport').innerHTML = `<p style="margin-top:12px"><b class="${d.ok ? 'good' : 'bad'}">${dryRun ? `${d.ok} of ${d.total} words can be added` : `Added ${d.added} words to ${d.mode === 'active' ? 'the bank' : 'the reserve'}`}</b>${d.skipped ? `, ${d.skipped} skipped` : ''}.</p>
+    ${bad.length ? `<details open><summary><b>Skipped (${bad.length})</b></summary><table>${bad.slice(0, 300).map(x => `<tr><td class="muted">line ${x.line}</td><td class="w">${esc(x.word)}</td><td class="c">${esc(x.category)}</td><td class="bad">${esc(x.reason)}</td></tr>`).join('')}</table></details>` : ''}
+    ${good.length && dryRun ? `<details><summary><b>Ready to add (${good.length})</b></summary><table>${good.slice(0, 300).map(x => `<tr><td class="w">${esc(x.word)}</td><td class="c">${esc(x.category)}</td><td class="n">${['', 'easy', 'medium', 'hard'][x.difficulty]}${x.difficultySource === 'estimated' ? ' <span class="muted">(est.)</span>' : ''}</td></tr>`).join('')}</table></details>` : ''}`;
+  $('#csvAdd').disabled = !dryRun || !d.ok;
+  $('#csvAdd').textContent = dryRun && d.ok ? `Add ${d.ok} words` : 'Add words';
+  if (!dryRun) { csvText = ''; $('#csvFile').value = ''; loadBank(); }
+}
+$('#csvFile').onchange = async e => { const f = e.target.files[0]; csvText = f ? await f.text() : ''; $('#csvAdd').disabled = true; $('#csvReport').innerHTML = ''; if (csvText) upload(true); };
+$('#csvMode').onchange = () => { if (csvText) upload(true); };
+$('#csvCheck').onclick = () => upload(true);
+$('#csvAdd').onclick = () => upload(false);
+document.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => download('/api/admin/words.csv?which=' + b.dataset.dl, `melcrabs-words-${b.dataset.dl}.csv`));
+$('#tmpl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['category,word,difficulty\nANIMAL,OKAPI,2\nFOOD,PAELLA,\nSPACE,PULSAR,hard\n'], { type: 'text/csv' })); a.download = 'melcrabs-word-template.csv'; a.click(); };
+$('#topupNow').onclick = async () => { if (!confirm('Move 12 words from the reserve into the bank now?')) return; const r = await api('/api/admin/bank/topup', {}); toast(r.released.length ? `Released ${r.released.length} words` : r.reason); loadBank(); };
+
+async function loadSugs(){
+  const s = await api('/api/admin/suggestions');
+  $('#sugs').innerHTML = s.length ? `<table>${s.map(x=>`<tr data-id="${x.id}"><td class="w">${x.word}</td><td><input value="${esc(x.category)}" style="padding:6px;font-size:13px"></td><td><select style="padding:6px;font-size:13px"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></td><td class="muted">@${esc(x.nickname)}</td><td class="n"><button class="btn small" data-a="approve">Approve</button> <button class="btn small ghost" data-a="reject">Reject</button></td></tr>`).join('')}</table>` : '<p>Nothing waiting.</p>';
+  document.querySelectorAll('#sugs [data-a]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr');
+    await api('/api/admin/suggestions/' + tr.dataset.id, { action: b.dataset.a, category: tr.querySelector('input').value, difficulty: +tr.querySelector('select').value });
+    toast(b.dataset.a === 'approve' ? 'Added to the bank' : 'Rejected'); loadSugs();
+  });
+}
+async function loadWords(sort){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.s===sort));
+  const w = await api('/api/admin/words?sort=' + sort);
+  $('#words').innerHTML = w.length ? `<table><tr><th>Word</th><th>Category</th><th class="n">Tier</th><th class="n">Shown</th><th class="n">Solve rate</th><th class="n">Avg time</th><th></th></tr>
+    ${w.map(x=>`<tr><td class="w">${x.word}</td><td class="c">${esc(x.category)}</td><td class="n">${x.difficulty}</td><td class="n">${x.shown}</td><td class="n">${Math.round(x.rate*100)}%</td><td class="n">${(x.avg_ms/1000).toFixed(1)}s</td><td class="n"><button class="btn small ghost" data-off="${x.word}">Retire</button></td></tr>`).join('')}</table>` : '<p>Not enough plays yet (words need 5+ showings).</p>';
+  document.querySelectorAll('[data-off]').forEach(b => b.onclick = async () => { if(confirm('Remove '+b.dataset.off+' from future puzzles?')){ await api('/api/admin/words/'+b.dataset.off,{active:false}); toast('Retired'); loadWords(sort); } });
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => loadWords(b.dataset.s));
+$('#go').onclick = () => { TOKEN = $('#tok').value.trim(); load(); };
+$('#retier').onclick = async () => { const r = await api('/api/admin/retier', {}); toast(r.changed + ' words re-tiered'); };
+$('#reload').onclick = async () => { const r = await api('/api/admin/reload-bank', {}); toast(r.added + ' new words, ' + r.total + ' active'); };
+if (TOKEN) load();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "MELCRABS · Daily Word Scramble",
+  "short_name": "MELCRABS",
+  "description": "Unscramble 12 words in 3 minutes. A new puzzle every day.",
+  "start_url": "/?utm_source=pwa",
+  "display": "standalone",
+  "background_color": "#0f1b2d",
+  "theme_color": "#0f1b2d",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
