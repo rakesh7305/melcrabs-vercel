@@ -204,12 +204,25 @@ const COLUMNS = {
 const clean = a => a.map(v => (v === undefined ? null : typeof v === 'boolean' ? (v ? 1 : 0) : v));
 let driver;
 
-if (process.env.TURSO_DATABASE_URL) {
+// Find the Turso settings, also when Vercel added them with a prefix (e.g. MELCRABS_TURSO_DATABASE_URL).
+function findEnv(suffix) {
+  if (process.env[suffix]) return { name: suffix, value: process.env[suffix] };
+  const k = Object.keys(process.env).find(n => n.endsWith('_' + suffix) && process.env[n]);
+  return k ? { name: k, value: process.env[k] } : null;
+}
+const tursoUrl = findEnv('TURSO_DATABASE_URL');
+const tursoToken = findEnv('TURSO_AUTH_TOKEN');
+// A problem that stops the database from working. Reported by /api/health and on every request,
+// instead of crashing the whole server at startup.
+let setupError = null;
+
+if (tursoUrl) {
   // libsql:// and https:// use the pure-fetch client (no native code). A file: URL uses the full client,
   // which is handy for testing the Turso code path on your own computer.
-  const url = process.env.TURSO_DATABASE_URL;
+  const url = tursoUrl.value.trim();
   const { createClient } = require(url.startsWith('file:') ? '@libsql/client' : '@libsql/client/web');
-  const client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
+  const client = createClient({ url, authToken: tursoToken ? tursoToken.value.trim() : undefined });
+  if (!url.startsWith('file:') && !tursoToken) setupError = `${tursoUrl.name} is set but TURSO_AUTH_TOKEN is missing.`;
   const shape = r => ({
     rows: r.rows.map(row => Object.fromEntries(r.columns.map((c, i) => [c, row[i]]))),
     changes: r.rowsAffected, lastInsertRowid: r.lastInsertRowid != null ? Number(r.lastInsertRowid) : null
@@ -222,7 +235,9 @@ if (process.env.TURSO_DATABASE_URL) {
   };
 } else if (config.SERVERLESS) {
   // Vercel has no lasting disk, so a file database would lose everything.
-  throw new Error('No database: connect Turso in Vercel (Storage → Turso) so TURSO_DATABASE_URL and TURSO_AUTH_TOKEN are set.');
+  setupError = 'No database connected. In Vercel open Storage, connect Turso to this project (Production), then redeploy. TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be set.';
+  const fail = async () => { throw Object.assign(new Error(setupError), { setup: true }); };
+  driver = { kind: 'none', execute: fail, batch: fail, exec: fail };
 } else {
   // node:sqlite prints an "experimental" notice on some Node versions; hide just that one.
   const emit = process.emitWarning;
@@ -255,6 +270,8 @@ if (process.env.TURSO_DATABASE_URL) {
 
 const db = {
   kind: driver.kind,
+  setupError: () => setupError,
+  envNames: { url: tursoUrl?.name || null, token: tursoToken?.name || null },
   prepare(sql) {
     return {
       get: async (...a) => (await driver.execute(sql, a)).rows[0],
@@ -272,6 +289,7 @@ const db = {
 // Creates or upgrades the tables. Cheap after the first time (one query), so it runs on every cold start.
 let ready = null;
 db.init = () => ready || (ready = (async () => {
+  if (setupError) throw Object.assign(new Error(setupError), { setup: true });
   try { if ((await db.getMeta('schema_version')) === SCHEMA_VERSION) return; } catch { /* new database */ }
   await driver.exec(SCHEMA);
   for (const [table, cols] of Object.entries(COLUMNS)) {
