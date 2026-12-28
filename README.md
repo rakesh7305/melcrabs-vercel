@@ -29,6 +29,14 @@ You'll need a free [Vercel](https://vercel.com) account and a GitHub account.
 
 The admin dashboard is at `https://<your-site>/admin` (password = `ADMIN_TOKEN`).
 
+### If the site shows an error
+
+Open `https://<your-site>/api/health`. It lists which settings the server can see (never their values) and says exactly what's wrong, e.g. "No database connected". Most common fixes:
+- **No database / MISSING:** in Vercel open **Storage**, make sure the Turso database is **connected to this project for Production**, then **Redeploy**. Environment variables only reach deployments made *after* they were added.
+- **Turso rejected the auth token:** reconnect Turso in Storage (it issues a new token), then redeploy.
+- **ADMIN_TOKEN / CRON_SECRET / VAPID_KEYS false:** add the values from `npm run keys` under Settings → Environment Variables (Production), then redeploy.
+- Still stuck? In Vercel open the deployment → **Logs** and look for the first red line.
+
 **If Schedules aren't available on your account:** replace the `schedules` block in `vercel.json` with `"crons": [{ "path": "/api/cron/nightly", "schedule": "40 4 * * *" }]` (Cron Jobs run in UTC; 04:40 UTC is just before midnight Eastern in winter). Then call `/api/cron/reminders` hourly from any free cron service (cron-job.org, GitHub Actions) with the header `Authorization: Bearer <CRON_SECRET>`. Hobby Cron Jobs only run once a day, which is why reminders need the outside service in that case.
 
 ## Run it on your own computer
