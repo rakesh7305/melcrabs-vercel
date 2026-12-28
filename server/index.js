@@ -32,7 +32,39 @@ app.use(express.json({ limit: '20kb' }));
 app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); next(); });
 // On your own server Express serves public/; on Vercel the CDN does (and ignores this line).
 if (!config.SERVERLESS) app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'], setHeaders: (res, f) => { if (f.endsWith('sw.js')) res.set('Cache-Control', 'no-cache'); } }));
-app.use(async (req, res, next) => { try { await ensureReady(); next(); } catch (e) { console.error('database not ready', e); res.status(503).json({ error: 'The game is waking up. Try again in a moment.' }); } });
+// The app shell, in case the CDN hands "/" to the function. Works even when the database is down,
+// so the page can show what's wrong.
+const fs = require('fs');
+const sendPublic = file => (req, res) => res.type('html').send(fs.readFileSync(path.join(__dirname, '..', 'public', file), 'utf8'));
+app.get('/', sendPublic('index.html'));
+app.get('/admin.html', sendPublic('admin.html'));
+// Setup check: which settings are present (never their values) and whether the database answers.
+app.get('/api/health', async (req, res) => {
+  const checks = {
+    database: db.kind === 'turso' ? `Turso (${db.envNames.url})` : db.kind === 'file' ? 'local file' : 'MISSING',
+    databaseWorks: false,
+    ADMIN_TOKEN: !!config.ADMIN_TOKEN || !config.SERVERLESS,
+    CRON_SECRET: !!config.CRON_SECRET,
+    VAPID_KEYS: !!extras.vapidPublicKey,
+    PUBLIC_URL: config.PUBLIC_URL,
+    node: process.version,
+    onVercel: config.SERVERLESS
+  };
+  let problem = db.setupError();
+  if (!problem) {
+    try { await ensureReady(); await db.prepare('SELECT 1 x').get(); checks.databaseWorks = true; }
+    catch (e) { problem = /401|unauthor/i.test(e.message) ? 'Turso rejected the auth token: reconnect Turso in Vercel Storage (or create a new token) and redeploy.' : 'Database error: ' + e.message; }
+  }
+  if (!problem && config.SERVERLESS && !config.ADMIN_TOKEN) problem = 'ADMIN_TOKEN is not set (the game works, but the admin page is off). Run npm run keys and add it.';
+  res.status(checks.databaseWorks ? 200 : 503).json({ ok: checks.databaseWorks && !problem, problem, checks });
+});
+app.use(async (req, res, next) => {
+  try { await ensureReady(); next(); }
+  catch (e) {
+    console.error('database not ready:', e.message);
+    res.status(503).json({ error: e.setup ? e.message : 'The game can’t reach its database right now. Check /api/health for details.' });
+  }
+});
 
 /* ---------- auth: anonymous accounts with a recovery code ---------- */
 async function auth(req, res, next) {
